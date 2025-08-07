@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Portfolio Management System</h1>
+        <div class="user-selector">
+            <label for="user-select">Select User:</label>
+            <select id="user-select">
+                <option value="">-- Select a User --</option>
+            </select>
+        </div>
+    </header>
+
+    <main>
+        <section id="portfolio-section" class="hidden">
+            <div class="section-header">
+                <h2>Portfolio Assets</h2>
+                <button id="add-asset-btn" class="btn-primary">+ Add Asset</button>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Asset Name</th>
+                            <th>Type</th>
+                            <th>Current Value</th>
+                            <th>Quantity</th>
+                            <th>Total Value</th>
+                            <th>Purchase Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="assets-table-body">
+                        <!-- Assets will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="performance-section" class="hidden">
+            <h2>Portfolio Performance</h2>
+            <div class="chart-tabs">
+                <button class="tab-btn active" data-chart="value-distribution">Value Distribution</button>
+                <button class="tab-btn" data-chart="type-distribution">Type Distribution</button>
+                <button class="tab-btn" data-chart="performance">Performance</button>
+            </div>
+            <div class="chart-container">
+                <canvas id="portfolio-chart"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <!-- Asset Form Modal -->
+    <div id="asset-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-title">Add New Asset</h2>
+            <form id="asset-form">
+                <input type="hidden" id="asset-id">
+                
+                <div class="form-group">
+                    <label for="asset-name">Asset Name</label>
+                    <input type="text" id="asset-name" name="asset-name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="asset-type">Asset Type</label>
+                    <select id="asset-type" name="asset-type" required>
+                        <option value="">-- Select Type --</option>
+                        <option value="stock">Stock</option>
+                        <option value="bond">Bond</option>
+                        <option value="real estate">Real Estate</option>
+                        <option value="crypto">Cryptocurrency</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="current-value">Current Value (per unit)</label>
+                    <input type="number" id="current-value" name="current-value" min="0" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" name="quantity" min="0" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="purchase-date">Purchase Date</label>
+                    <input type="date" id="purchase-date" name="purchase-date" required>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancel-btn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
